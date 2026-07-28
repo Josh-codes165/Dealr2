@@ -30,31 +30,7 @@ export default function SettingPage() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
-      {/* Navbar */}
-      <nav className="flex items-center justify-between px-8 py-4 border-b border-white/5">
-        <div className="flex items-center gap-1">
-          <span className="text-xl font-bold">Dealr</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mb-3" />
-        </div>
-
-        <button className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium hover:bg-white/10 transition-colors">
-          <Search className="w-4 h-4" />
-          Search
-        </button>
-
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-emerald-400/30 text-emerald-400 text-sm font-medium">
-            <Wallet className="w-3.5 h-3.5" />
-            {credits} credits
-          </div>
-          <button className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 text-sm font-medium">
-            <User className="w-3.5 h-3.5" />
-            Josh
-            <ChevronDown className="w-3.5 h-3.5 text-white/50" />
-          </button>
-        </div>
-      </nav>
-
+ 
       {/* Main content */}
       <div className="max-w-2xl mx-auto px-4 py-10">
         {/* Back link */}
@@ -72,8 +48,8 @@ export default function SettingPage() {
             </div>
             <p className="text-white/50 mt-1">Manage your Dealr profile</p>
           </div>
-          <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 text-sm font-medium hover:bg-white/5 transition-colors">
-            <LogOut className="w-4 h-4" />
+          <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 text-sm font-medium hover:bg-white/5 transition-colors hover:text-red-400 hover:border-red-400">
+            <LogOut className="w-4 h-4 hover:text-red-400" />
             Sign out
           </button>
         </div>

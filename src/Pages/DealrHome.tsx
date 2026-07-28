@@ -1,43 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { useState } from "react";
 import {
   Search,
   Wallet,
-  ChevronDown,
   TrendingUp,
   MessageSquarePlus,
   Ban,
-  Icon,
-} from "lucide-react";
-import {
-  ChevronUp,
-  Settings,
-  LayoutGrid,
-  ListFilter,
-  MessageSquareWarning,
-  Database,
-  Users,
-  User,
-  Radio,
-  Boxes,
-  LogOut,
+  User
 } from "lucide-react";
 
-const MENU_ITEMS = [
-  {
-    label: "Account Settings",
-    icon: Settings,
-    accent: false,
-  },
-  // { label: "Admin Dashboard", icon: LayoutGrid, accent: true },
-  // { label: "Classification logs", icon: ListFilter, accent: true },
-  // { label: "Search feedback", icon: MessageSquareWarning, accent: true },
-  // { label: "Suggestions", icon: MessageSquarePlus, accent: true },
-  // { label: "Brand KB", icon: Database, accent: true },
-  // { label: "Users", icon: Users, accent: true },
-  // { label: "Scrapers", icon: Radio, accent: true },
-  // { label: "System", icon: Boxes, accent: true },
-];
+
 const LOCATIONS = ["Lagos", "Abuja", "Port Harcourt", "All Nigeria"];
 const POPULAR = [
   "iPhone 15",
@@ -53,109 +24,38 @@ export default function DealrHome() {
   const [maxBudget, setMaxBudget] = useState("");
   const [noBudget, setNoBudget] = useState(false);
   const [location, setLocation] = useState("All Nigeria");
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const credits = 0;
 
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  });
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
-      {/* Navbar */}
-      <nav className="flex items-center justify-between px-8 py-4 border-b border-white/5">
-        <div className="flex items-center gap-1">
-          <span className="text-xl font-bold">Dealr</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mb-3" />
-        </div>
-
-        <button className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-400 text-black font-medium text-sm hover:bg-emerald-300 transition-colors">
-          <Search className="w-4 h-4" />
-          Search
-        </button>
-
-        <div className="flex items-center gap-3">
-          <Link to="/Setting" className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-emerald-400/30 text-emerald-400 text-sm font-medium">
-            <Wallet className="w-3.5 h-3.5" />
-            9,989 credits
-          </Link>
-          <div ref={ref} className="relative">
-            <button
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 text-sm font-medium"
-              onClick={() => setOpen((o) => !o)}
-            >
-              <User className="w-4 h-4" />
-              joshuaokoronk...
-              {open ? (
-                <ChevronUp className="w-3.5 h-3.5 text-white/50" />
-              ) : (
-                <ChevronDown className="w-3.5 h-3.5 text-white/50" />
-              )}
-            </button>
-            {open && (
-              <div className="absolute right-0 top-full mt-2 w-72 bg-[#141414] border border-white/10 rounded-2xl shadow-xl overflow-hidden z-50">
-                <div className="flex items-center gap-3 px-4 py-4">
-                  <div className="w-9 h-9 rounded-full bg-emerald-400 text-black font-semibold flex items-center justify-center text-sm shrink-0">
-                    JO
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-white truncate">
-                      joshuaokoronkwo54...
-                    </p>
-                    <p className="text-xs text-white/40 truncate">
-                      joshuaokoronkwo52@gm
-                    </p>
-                  </div>
-                </div>
-                <div className="border-t border-white/10">
-                  {/* Menu Items */}
-                  <div className="py-2">
-                    {MENU_ITEMS.map(({ label, icon: Icon, accent }) => (
-                      <Link
-                        to="/Setting"
-                        key={label}
-                        className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/5 ${accent ? "text-[#D4845A]" : "text-white"}`}
-                      >
-                        <Icon className="w-4 h-4"></Icon>
-                        {label}
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="border-t border-white/10">
-                    {/* Sign Out */}
-                    <button
-                      onClick={() => setOpen(false)}
-                      className="w-full flex items-center gap-3 px-4 py-3.5 text-sm font-medium text-red-700 hover:bg-white/5 transition-colors"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      Sign out
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </nav>
-
       {/* Hero */}
       <div className="max-w-4xl mx-auto px-4 pt-16 pb-12">
         <div className="flex items-start justify-between mb-2">
+          {/* Logo */}
           <div className="flex items-start gap-1">
             <h1 className="text-6xl font-bold tracking-tight">Dealr</h1>
             <span className="w-2 h-2 rounded-full bg-emerald-400 mt-2" />
           </div>
-          <div className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-emerald-400/30 text-emerald-400 text-sm font-medium">
-            <Wallet className="w-3.5 h-3.5" />
-            9989 credits
+
+          {/* Credits badge */}
+          <div
+            className={`flex flex-col items-center gap-1 px-5 py-2.5 rounded-2xl border text-sm font-medium transition-colors ${
+              credits === 0
+                ? "border-red-500/40 text-red-400 bg-red-950/10"
+                : "border-emerald-400/30 text-emerald-400"
+            }`}
+          >
+            <div className="flex items-center gap-2">
+              <Wallet className="w-3.5 h-3.5" />
+              <span>{credits} credits</span>
+              <User className="w-3.5 h-3.5" />
+            </div>
+
+            {credits === 0 && (
+              <p className="text-xs opacity-90">Top up to search</p>
+            )}
           </div>
         </div>
-
         <p className="text-white/50 mb-8">
           Nigerian market price scout — find vendor deals on Instagram.
         </p>

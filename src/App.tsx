@@ -1,15 +1,19 @@
 import "./App.css";
-import DealrHome from "./DealrHome";
 import { Routes, Route } from "react-router";
-import SettingPage from "./Setting";
+import Layout from "./Componenets/Layout";
+import DealrHome from "./Pages/DealrHome";
+import SettingPage from "./Pages/Setting";
+import BuyCreditsPage from "./Pages/CreditPage";
+
 function App() {
   return (
-    <>
-        <Routes>
-          <Route path="/" element={DealrHome()} />
-          <Route path="/Setting" element={SettingPage()} />
-        </Routes>
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<DealrHome />} />
+        <Route path="/Setting" element={<SettingPage />} />
+        <Route path="/CreditPage" element={<BuyCreditsPage />} />
+      </Route>
+    </Routes>
   );
 }
 
